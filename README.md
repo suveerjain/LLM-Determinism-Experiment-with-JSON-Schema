@@ -8,7 +8,7 @@ This repository contains the experiment code (`experiment.py`) and raw execution
 
 Developers frequently use finite-state-machine-guided decoding (such as [Outlines](https://github.com/dottxt-ai/outlines)) to guarantee syntactically valid JSON outputs from Large Language Models (LLMs). While structured decoding eliminates syntax errors, forcing intermediate reasoning into rigid JSON fields can degrade multi-step problem-solving performance.
 
-This paired within-subjects experiment compares two decoding conditions on the first 50 problems (indices 0–49) of the GSM8K test split using a 4-bit quantized `Mistral-7B-Instruct-v0.3`** model running locally via Apple MLX:
+This paired within-subjects experiment compares two decoding conditions on the first 50 problems (indices 0–49) of the GSM8K test split using a 4-bit quantized `Mistral-7B-Instruct-v0.3` model running locally via Apple MLX:
 
 * **Group A (Unconstrained Baseline):** Free-form natural language Chain-of-Thought (CoT) reasoning followed by a final numerical answer (`mlx_lm.generate`).
 * **Group B (Two-Step JSON Schema):** Outlines-constrained decoding (`outlines.from_mlxlm`) enforcing a Pydantic `MathSolution` schema with exactly three string keys: `Step_1`, `Step_2`, and `Final_Answer`.
